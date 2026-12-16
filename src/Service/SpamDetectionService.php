@@ -9,12 +9,14 @@ use Psr\Log\LoggerInterface;
 
 class SpamDetectionService
 {
-    private const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
+    private const API_URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
 
     public function __construct(
         private HttpClientInterface $httpClient,
         private LoggerInterface $logger,
-        private string $openRouterApiKey
+        private ContentPolicy $contentPolicy,
+        private string $nvidiaApiKey,
+        private string $nvidiaModel,
     ) {
     }
 
@@ -24,8 +26,12 @@ class SpamDetectionService
      */
     public function isSpam(string $title, string $description): bool
     {
-        if (empty($this->openRouterApiKey) || str_contains($this->openRouterApiKey, 'your_')) {
-            $this->logger->warning('OpenRouter API key is not configured for spam detection.');
+        if ($this->contentPolicy->violation($title, $description) !== null) {
+            return true;
+        }
+
+        if (empty($this->nvidiaApiKey) || str_contains($this->nvidiaApiKey, 'your_')) {
+            $this->logger->warning('NVIDIA API key is not configured for spam detection.');
             return false;
         }
 
@@ -58,13 +64,11 @@ EOT;
         try {
             $response = $this->httpClient->request('POST', self::API_URL, [
                 'headers' => [
-                    'Authorization' => 'Bearer ' . $this->openRouterApiKey,
+                    'Authorization' => 'Bearer ' . $this->nvidiaApiKey,
                     'Content-Type' => 'application/json',
-                    'HTTP-Referer' => 'http://localhost:8000',
-                    'X-Title' => 'EcoSpot Project Moderator',
                 ],
                 'json' => [
-                    'model' => 'openrouter/auto', 
+                    'model' => $this->nvidiaModel,
                     'messages' => [
                         [
                             'role' => 'system',
@@ -81,7 +85,7 @@ EOT;
 
             if ($response->getStatusCode() !== 200) {
                 $errorBody = $response->getContent(false);
-                $this->logger->error('Spam Detection API error: ' . $response->getStatusCode() . ' - ' . $errorBody);
+                $this->logger->error('NVIDIA API error (Spam Detection): ' . $response->getStatusCode() . ' - ' . $errorBody);
                 return false;
             }
 

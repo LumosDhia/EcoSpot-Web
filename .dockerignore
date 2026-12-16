@@ -1,0 +1,16 @@
+.git
+.gitignore
+vendor/
+var/cache/
+var/log/
+var/sessions/
+node_modules/
+**/__pycache__/
+*.pyc
+*.log
+.env.local
+.env.test.local
+.env.docker
+.phpunit.cache/
+tests/
+docker-compose.yml

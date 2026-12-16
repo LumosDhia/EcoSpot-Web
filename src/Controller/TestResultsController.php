@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Process\Process;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
  * Shows PHPUnit test results in the browser. Only available in dev environment.
@@ -15,7 +17,8 @@ use Symfony\Component\Routing\Attribute\Route;
 class TestResultsController extends AbstractController
 {
     #[Route('/_test-results', name: 'test_results', methods: ['GET'])]
-    public function __invoke(): Response
+    #[IsGranted('ROLE_ADMIN')]
+    public function __invoke(Request $request): Response
     {
         if (!$this->getParameter('kernel.debug')) {
             throw $this->createNotFoundException('Test results are only available in dev.');
@@ -25,6 +28,31 @@ class TestResultsController extends AbstractController
         $kernelProjectDir = $this->getParameter('kernel.project_dir');
         $projectDir = $kernelProjectDir;
         $resultsFile = $projectDir . '/var/phpunit-results.xml';
+
+        $fresh = !$request->query->getBoolean('refresh')
+            && is_file($resultsFile)
+            && (time() - (int) filemtime($resultsFile)) < 300;
+        if ($fresh) {
+            $output = 'Using cached results from the last 5 minutes. Add ?refresh=1 to run again.';
+            $results = [
+                'exit_code' => 0,
+                'output' => $output,
+                'tests' => 0,
+                'assertions' => 0,
+                'failures' => 0,
+                'errors' => 0,
+                'time' => 0.0,
+                'suites' => [],
+            ];
+            if (($xml = @file_get_contents($resultsFile)) !== false) {
+                $results = array_merge($results, $this->parseJUnitXml($xml));
+                $results['output'] = $output;
+            }
+
+            return $this->render('test_results/index.html.twig', [
+                'results' => $results,
+            ]);
+        }
 
         $phpBinary = \defined('PHP_BINARY') ? PHP_BINARY : 'php';
         $process = new Process(

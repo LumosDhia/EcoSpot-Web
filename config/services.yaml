@@ -5,12 +5,15 @@
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
     app_admin_email: 'admin@example.com'
+    nvidia_model_default: 'nvidia/llama-3.1-nemotron-70b-instruct'
 
 services:
     # default configuration for services in *this* file
     _defaults:
         autowire: true      # Automatically injects dependencies in your services.
         autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+        bind:
+            $nvidiaModel: '%env(default:nvidia_model_default:NVIDIA_MODEL_NAME)%'
 
     # makes classes in src/ available to be used as services
     # this creates a service per class whose id is the fully-qualified class name
@@ -43,31 +46,27 @@ services:
 
     App\Service\AiSeoService:
         arguments:
-            $openRouterApiKey: '%env(OPENROUTER_API_KEY)%'
+            $nvidiaApiKey: '%env(NVIDIA_API_KEY)%'
 
     App\Service\AiTicketTaskService:
         arguments:
-            $openRouterApiKey: '%env(OPENROUTER_API_KEY)%'
+            $nvidiaApiKey: '%env(NVIDIA_API_KEY)%'
 
     App\Service\AiNgoSuggestionService:
         arguments:
-            $openRouterApiKey: '%env(OPENROUTER_API_KEY)%'
+            $nvidiaApiKey: '%env(NVIDIA_API_KEY)%'
 
     App\Service\SpamDetectionService:
         arguments:
-            $openRouterApiKey: '%env(OPENROUTER_API_KEY)%'
+            $nvidiaApiKey: '%env(NVIDIA_API_KEY)%'
 
     App\Service\Blog\UnsplashImageService:
         arguments:
             $unsplashAccessKey: '%env(UNSPLASH_ACCESS_KEY)%'
 
-    App\Service\FaceRecognitionService:
+    App\Service\TurnstileVerifier:
         arguments:
-            $faceServiceUrl: '%env(FACE_SERVICE_URL)%'
-
-    App\Service\RecaptchaVerifier:
-        arguments:
-            $secretKey: '%env(RECAPTCHA_SECRET_KEY)%'
+            $secretKey: '%env(TURNSTILE_SECRET_KEY)%'
 
     App\Service\LocationService: ~
 

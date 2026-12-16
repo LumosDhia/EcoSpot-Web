@@ -1,0 +1,93 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    image: ecospot-web:latest
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    volumes:
+      - uploads_tickets:/srv/app/public/uploads/tickets
+      - uploads_articles:/srv/app/public/uploads/articles
+    ports:
+      - "8080:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    image: ecospot-web:latest
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    environment:
+      RUN_MIGRATIONS: "false"
+    command: ["php", "bin/console", "messenger:consume", "async", "--time-limit=3600", "--memory-limit=256M"]
+    depends_on:
+      db:
+        condition: service_healthy
+      app:
+        condition: service_started
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    image: ecospot-web:latest
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    environment:
+      RUN_MIGRATIONS: "false"
+    volumes:
+      - uploads_tickets:/srv/app/public/uploads/tickets
+      - uploads_articles:/srv/app/public/uploads/articles
+    # Public showcase mode only: wipes and reseeds all data hourly. Guarded
+    # by APP_DEMO_MODE inside the command itself — refuses to run otherwise.
+    # Public showcase only. Wipes visitor changes every 30 minutes.
+    # APP_DEMO_MODE inside the command refuses to run otherwise.
+    command: ["sh", "-c", "sleep 60 && while true; do php bin/console app:demo-reset --no-interaction; sleep 1800; done"]
+    depends_on:
+      db:
+        condition: service_healthy
+      app:
+        condition: service_started
+
+  proxy:
+    image: caddy:2
+    profiles: ["tls"]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h localhost -u root -p\"$$MYSQL_ROOT_PASSWORD\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db_data:
+  uploads_tickets:
+  uploads_articles:
+  caddy_data:
+  caddy_config:

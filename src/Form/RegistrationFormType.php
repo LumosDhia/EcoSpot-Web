@@ -31,6 +31,7 @@ class RegistrationFormType extends AbstractType
         $builder
             ->add('email', EmailType::class , [
             'attr' => ['class' => 'form-control'],
+            'empty_data' => '',
             'label' => 'security.email',
             'constraints' => [
                 new NotBlank(['message' => 'Please enter your email.']),
@@ -39,6 +40,7 @@ class RegistrationFormType extends AbstractType
         ])
             ->add('firstname', TextType::class , [
             'attr' => ['class' => 'form-control'],
+            'empty_data' => '',
             'label' => 'security.firstname',
             'constraints' => [
                 new NotBlank(['message' => 'Please enter your first name.']),
@@ -48,6 +50,7 @@ class RegistrationFormType extends AbstractType
         ])
             ->add('lastname', TextType::class , [
             'attr' => ['class' => 'form-control'],
+            'empty_data' => '',
             'label' => 'security.lastname',
             'constraints' => [
                 new NotBlank(['message' => 'Please enter your last name.']),

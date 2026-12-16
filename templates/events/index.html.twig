@@ -4,7 +4,7 @@
 
 {% block stylesheets %}
 {{ parent() }}
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="/environs/lib/leaflet/leaflet.css" crossorigin="">
 <style>
     #events-map {
         height: 450px;
@@ -71,7 +71,7 @@
                             class="btn btn-outline-primary d-flex align-items-center gap-2 flex-shrink-0"
                             style="border-radius: 10px;">
                             <i class="fas fa-map-marker-alt"></i>
-                            <span class="d-none d-sm-inline">Nearby Me</span>
+                            <span class="d-none d-sm-inline">{{ 'nav.nearby'|trans }}</span>
                         </a>
                     </div>
                     <div class="col-md-3 d-none"> {# Hidden as per new design, search is now dynamic #}
@@ -145,7 +145,7 @@
 
 {% block javascripts %}
 {{ parent() }}
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="/environs/lib/leaflet/leaflet.js" crossorigin=""></script>
 <script>
     (function () {
         const searchInput = document.getElementById('events-search');

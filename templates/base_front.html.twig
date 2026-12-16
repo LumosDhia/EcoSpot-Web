@@ -9,12 +9,14 @@
             <meta name="description" content="EcoSpot - Leading the way in ecological conservation and community awareness.">
             <meta name="keywords" content="ecology, environment, conservation, EcoSpot">
         {% endblock %}
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>🌿</text></svg>">
+        <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+        <meta property="og:site_name" content="EcoSpot">
+        <meta property="og:title" content="{% block og_title %}EcoSpot{% endblock %}">
+        <meta property="og:description" content="{{ 'pages.about.description'|trans }}">
+        <meta property="og:type" content="website">
+        <link rel="canonical" href="{{ app.request.schemeAndHttpHost ~ app.request.pathInfo }}">
 
-        <!-- Google Web Fonts (Environs) -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&family=Roboto&display=swap" rel="stylesheet">
+        <link href="{{ asset('fonts/fonts.css') }}" rel="stylesheet">
 
         <!-- Icon Font Stylesheet -->
         <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
@@ -280,7 +282,7 @@
                             <a href="{{ path('home') }}" class="nav-item nav-link {{ app.request.attributes.get('_route') == 'home' ? 'active' : '' }}">{{ 'nav.home'|trans }}</a>
                             <a href="{{ path('events_index') }}" class="nav-item nav-link {{ app.request.attributes.get('_route') is defined and app.request.attributes.get('_route') == 'events_index' ? 'active' : '' }}">{{ 'nav.events'|trans }}</a>
                             {% if app.user %}
-                                <a href="{{ path('events_nearby') }}" class="nav-item nav-link {{ app.request.attributes.get('_route') == 'events_nearby' ? 'active' : '' }}"><i class="fas fa-map-marker-alt me-1"></i>Nearby</a>
+                                <a href="{{ path('events_nearby') }}" class="nav-item nav-link {{ app.request.attributes.get('_route') == 'events_nearby' ? 'active' : '' }}"><i class="fas fa-map-marker-alt me-1"></i>{{ 'nav.nearby'|trans }}</a>
                             {% endif %}
                             <a href="{{ path('public_tickets') }}" class="nav-item nav-link glass-ticket-link {{ app.request.attributes.get('_route') == 'public_tickets' ? 'active' : '' }}">
                                 <i class="fas fa-ticket-alt me-2" style="font-size: 1.1em; line-height: 1;"></i>{{ 'nav.tickets'|trans }}
@@ -337,6 +339,12 @@
                     <div class="row align-items-center">
                         <div class="col-12 text-center">
                             <span class="text-white-50 small">{{ 'now'|date('Y') }} EcoSpot. {{ 'footer.all_rights'|trans }}</span>
+                            <nav class="mt-2 d-flex flex-wrap gap-3 justify-content-center">
+                                <a class="text-white-50 small" href="{{ path('page_about') }}">{{ 'footer.about'|trans }}</a>
+                                <a class="text-white-50 small" href="{{ path('page_privacy') }}">{{ 'footer.privacy'|trans }}</a>
+                                <a class="text-white-50 small" href="{{ path('page_terms') }}">{{ 'footer.terms'|trans }}</a>
+                                <a class="text-white-50 small" href="{{ path('page_cookies') }}">{{ 'footer.cookies'|trans }}</a>
+                            </nav>
                         </div>
                     </div>
                 </div>
@@ -346,19 +354,25 @@
         <!-- Back to Top -->
         <a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i class="fa fa-arrow-up"></i></a>
 
-        <!-- AI Voice Assistant (ResponsiveVoice) -->
-        <script src="https://code.responsivevoice.org/responsivevoice.js?key=U7UGHPF8"></script>
+        <div id="cookie-notice" class="position-fixed bottom-0 start-0 end-0 p-3" style="z-index: 1080; display: none;">
+            <div class="container">
+                <div class="bg-white border shadow-sm rounded-3 p-3 d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-between">
+                    <p class="mb-0 small">{{ 'cookies.banner'|trans }} <a href="{{ path('page_cookies') }}">{{ 'footer.cookies'|trans }}</a></p>
+                    <button type="button" class="btn btn-primary btn-sm" id="cookie-notice-ok">{{ 'cookies.ok'|trans }}</button>
+                </div>
+            </div>
+        </div>
 
-        <!-- JavaScript Libraries (Environs) -->
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- JavaScript Libraries (local copies of the Environs stack) -->
+        <script src="{{ asset('environs/lib/jquery/jquery.min.js') }}"></script>
+        <script src="{{ asset('environs/lib/bootstrap/bootstrap.bundle.min.js') }}"></script>
         <script src="{{ asset('environs/lib/easing/easing.min.js') }}"></script>
         <script src="{{ asset('environs/lib/waypoints/waypoints.min.js') }}"></script>
         <script src="{{ asset('environs/lib/counterup/counterup.min.js') }}"></script>
         <script src="{{ asset('environs/lib/owlcarousel/owl.carousel.min.js') }}"></script>
         <script src="{{ asset('environs/lib/lightbox/js/lightbox.min.js') }}"></script>
         <script src="{{ asset('environs/js/main.js') }}"></script>
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="{{ asset('environs/lib/sweetalert2.min.js') }}"></script>
         <script>
             const Toast = Swal.mixin({
                 toast: true,
@@ -380,6 +394,19 @@
                     });
                 {% endfor %}
             {% endfor %}
+        </script>
+        <script>
+            (function () {
+                var key = 'ecospot_cookie_ok';
+                var bar = document.getElementById('cookie-notice');
+                if (!bar) return;
+                if (!localStorage.getItem(key)) bar.style.display = 'block';
+                var btn = document.getElementById('cookie-notice-ok');
+                if (btn) btn.addEventListener('click', function () {
+                    localStorage.setItem(key, '1');
+                    bar.style.display = 'none';
+                });
+            })();
         </script>
         {% block javascripts %}{% endblock %}
     </body>

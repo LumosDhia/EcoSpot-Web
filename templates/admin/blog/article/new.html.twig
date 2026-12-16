@@ -171,8 +171,7 @@
     {{ form_end(form) }}
         </div>
     </div>
-
-    <script src="https://cdn.tiny.cloud/1/REMOVED/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    {{ include('blog/_quill.html.twig') }}
     <script>
       document.addEventListener('DOMContentLoaded', function() {
         var wrap = document.querySelector('.js-scheduled-wrap');
@@ -184,18 +183,6 @@
           select.addEventListener('change', toggleScheduled);
           toggleScheduled();
         }
-
-        tinymce.init({
-          selector: '.article-content-editor',
-          height: 400,
-          plugins: 'lists link image code table',
-          toolbar: 'undo redo | blocks | bold italic | alignleft aligncenter alignright | bullist numlist | link image | code',
-          content_style: 'body { font-family: Roboto, sans-serif; font-size: 14px; }',
-          images_upload_url: '{{ url('blog_editor_upload_image') }}',
-          images_upload_credentials: true,
-          automatic_uploads: true,
-          images_reuse_filename: true,
-        });
 
         // Unsplash Search JS
         const searchBtn = document.querySelector('#js-search-unsplash-btn');
@@ -274,9 +261,7 @@
         }
 
         document.querySelector('.js-article-form')?.closest('form')?.addEventListener('submit', function() {
-          if (window.tinymce) {
-            window.tinymce.triggerSave();
-          }
+          if (window.syncArticleEditor) window.syncArticleEditor();
         });
 
         // AI SEO Generation JS
@@ -292,7 +277,7 @@
         if (generateTitlesBtn) {
             generateTitlesBtn.addEventListener('click', function() {
                 const title = titleField.value.trim();
-                if (window.tinymce) window.tinymce.triggerSave();
+                if (window.syncArticleEditor) window.syncArticleEditor();
                 const content = document.querySelector('.article-content-editor').value.trim();
 
                 if (!content) {
@@ -340,7 +325,7 @@
         if (generateSeoBtn) {
             generateSeoBtn.addEventListener('click', function() {
                 const title = titleField.value.trim();
-                if (window.tinymce) window.tinymce.triggerSave();
+                if (window.syncArticleEditor) window.syncArticleEditor();
                 const content = document.querySelector('.article-content-editor').value.trim();
 
                 if (!content) {

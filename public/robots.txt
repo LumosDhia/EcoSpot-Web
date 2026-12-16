@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /ngo
+Disallow: /_test-results
+Disallow: /_profiler
+Disallow: /_wdt

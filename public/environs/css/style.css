@@ -579,7 +579,7 @@
     height: 0;
     bottom: 0; 
     left: 0;
-    background: rgba(249, 195, 123, .4);
+    background: rgba(45, 106, 79, .45);
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -599,7 +599,8 @@
 }
 
 .gallery .gallery-item:hover .gallery-content .gallery-inner {
-    background: rgba(249, 195, 123, 1);
+    background: #2d6a4f;
+    color: #fff;
     padding: 50px 0;
     display: flex;
     flex-direction: column;
@@ -626,7 +627,7 @@
 
 /*** Volunteer Start ***/
 .volunteer {
-    background: rgba(249, 195, 123, .1);
+    background: rgba(45, 106, 79, .08);
 }
 .volunteer .volunteer-img {
     position: relative;
@@ -664,7 +665,7 @@
 
 /*** Contact Start ***/
 .contact {
-    background: rgba(249, 195, 123, .4);
+    background: rgba(149, 213, 178, .45);
     border-style: dotted;
     border-color: var(--bs-white);
 }

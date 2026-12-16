@@ -4,7 +4,7 @@
 
 {% block stylesheets %}
     {{ parent() }}
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="/environs/lib/leaflet/leaflet.css" crossorigin="">
     <style>
         #map { 
             border: 1px solid rgba(0,0,0,0.1); 
@@ -127,7 +127,7 @@
                     </div>
                     <div class="card border-0 shadow-sm mb-4">
                         <div class="card-header bg-transparent border-0 py-3 d-flex justify-content-between align-items-center">
-                            <h3 class="h5 mb-0">Nearby Me</h3>
+                            <h3 class="h5 mb-0">{{ 'nav.nearby'|trans }}</h3>
                             <a href="{{ path('events_nearby') }}" class="small text-primary text-decoration-none">View All</a>
                         </div>
                         <div class="card-body">
@@ -189,7 +189,7 @@
 
 {% block javascripts %}
     {{ parent() }}
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="/environs/lib/leaflet/leaflet.js" crossorigin=""></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const mapElement = document.getElementById('map');

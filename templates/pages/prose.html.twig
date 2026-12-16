@@ -1,0 +1,31 @@
+{% extends 'base_front.html.twig' %}
+
+{% block title %}{{ ('pages.' ~ page ~ '.title')|trans }} — EcoSpot{% endblock %}
+
+{% block meta %}
+    <meta name="description" content="{{ ('pages.' ~ page ~ '.description')|trans }}">
+{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <article class="col-lg-8">
+                <p class="text-primary fw-semibold mb-2">EcoSpot</p>
+                <h1 class="mb-3">{{ ('pages.' ~ page ~ '.title')|trans }}</h1>
+                <p class="lead text-body-secondary">{{ ('pages.' ~ page ~ '.lead')|trans }}</p>
+                <div class="page-prose mt-4">
+                    {% for i in 1..6 %}
+                        {% set key = 'pages.' ~ page ~ '.p' ~ i %}
+                        {% set paragraph = key|trans %}
+                        {% if paragraph != key %}
+                            <p>{{ paragraph }}</p>
+                        {% endif %}
+                    {% endfor %}
+                    {% if page == 'about' %}
+                        <p><a class="btn btn-primary" href="https://github.com/LumosDhia/EcoSpot-Web">GitHub</a></p>
+                    {% endif %}
+                </div>
+            </article>
+        </div>
+    </div>
+{% endblock %}

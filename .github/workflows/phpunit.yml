@@ -1,0 +1,35 @@
+name: phpunit
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: rootpassword
+          MYSQL_DATABASE: projetdev
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -prootpassword"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: ctype, iconv, intl, pdo_mysql, zip, gd
+          coverage: none
+      - name: Install
+        run: composer install --no-interaction --prefer-dist
+      - name: Test
+        env:
+          DATABASE_URL: 'mysql://root:rootpassword@127.0.0.1:3306/projetdev?serverVersion=8.0.32'
+        run: vendor/bin/phpunit

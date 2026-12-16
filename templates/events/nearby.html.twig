@@ -1,10 +1,10 @@
 {% extends 'base_front.html.twig' %}
 
-{% block title %}Nearby Me - EcoSpot{% endblock %}
+{% block title %}{{ 'nav.nearby'|trans }} - EcoSpot{% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="/environs/lib/leaflet/leaflet.css" crossorigin="">
     <style>
         #nearby-map { 
             height: 400px; 
@@ -36,12 +36,12 @@
 {% block breadcrumb %}
     <div class="container-fluid bg-breadcrumb">
         <div class="container text-center py-5" style="max-width: 900px;">
-            <h3 class="text-white display-3 mb-4">Nearby Me</h3>
+            <h3 class="text-white display-3 mb-4">{{ 'nav.nearby'|trans }}</h3>
             <p class="fs-5 text-white mb-4">Discover ecological events happening close to you.</p>
             <ol class="breadcrumb justify-content-center mb-0">
                 <li class="breadcrumb-item"><a href="{{ path('home') }}">{{ 'nav.home'|trans }}</a></li>
                 <li class="breadcrumb-item"><a href="{{ path('events_index') }}">{{ 'nav.events'|trans }}</a></li>
-                <li class="breadcrumb-item active text-white">Nearby Me</li>
+                <li class="breadcrumb-item active text-white">{{ 'nav.nearby'|trans }}</li>
             </ol>
         </div>
     </div>
@@ -104,7 +104,7 @@
 
 {% block javascripts %}
     {{ parent() }}
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="/environs/lib/leaflet/leaflet.js" crossorigin=""></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const events = [

@@ -1,0 +1,7 @@
+# Optional TLS front. Start with: docker compose --profile tls up
+# Put a real hostname in SITE_ADDRESS (for example ecospot.example).
+# Caddy fetches a certificate when the name is public. For a local name it
+# uses its internal CA.
+{$SITE_ADDRESS:localhost} {
+	reverse_proxy app:80
+}

@@ -18,7 +18,40 @@ class LanguageController extends AbstractController
             $request->getSession()->set('_locale', $locale);
         }
 
+        return new RedirectResponse($this->safeReferer($request));
+    }
+
+    /**
+     * Only bounce back to this host. A raw Referer is an open redirect.
+     */
+    private function safeReferer(Request $request): string
+    {
+        $fallback = $this->generateUrl('home');
         $referer = $request->headers->get('referer');
-        return new RedirectResponse($referer ?: $this->generateUrl('home'));
+        if (!is_string($referer) || $referer === '') {
+            return $fallback;
+        }
+
+        $parts = parse_url($referer);
+        if (!is_array($parts)) {
+            return $fallback;
+        }
+
+        $host = strtolower((string) ($parts['host'] ?? ''));
+        if ($host === '' || $host !== strtolower($request->getHost())) {
+            return $fallback;
+        }
+
+        $path = (string) ($parts['path'] ?? '/');
+        if ($path === '' || str_starts_with($path, '//') || str_contains($path, '\\') || str_contains($path, "\n")) {
+            return $fallback;
+        }
+        if ($path[0] !== '/') {
+            $path = '/' . $path;
+        }
+
+        $query = isset($parts['query']) ? '?' . $parts['query'] : '';
+
+        return $path . $query;
     }
 }

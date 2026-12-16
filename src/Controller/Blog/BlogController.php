@@ -9,10 +9,13 @@ use App\Entity\Blog\Comment\Comment;
 use App\Form\Blog\Comment\CommentPublicType;
 use App\Repository\Blog\Article\ArticleRepository;
 use App\Repository\Blog\Comment\CommentRepository;
+use App\Service\SpamDetectionService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\Routing\Attribute\Route;
 
 class BlogController extends AbstractController
@@ -23,7 +26,10 @@ class BlogController extends AbstractController
         private readonly \App\Repository\Blog\Article\ArticleReactionRepository $reactionRepository,
         private readonly \Knp\Component\Pager\PaginatorInterface $paginator,
         private readonly \App\Service\TranslationService $translationService,
-        private readonly \Doctrine\ORM\EntityManagerInterface $entityManager
+        private readonly \Doctrine\ORM\EntityManagerInterface $entityManager,
+        #[Autowire(service: 'limiter.comment_posting')]
+        private readonly RateLimiterFactory $commentPostingLimiter,
+        private readonly SpamDetectionService $spamDetectionService,
     ) {
     }
 
@@ -137,7 +143,18 @@ class BlogController extends AbstractController
             }
             /** @var \App\Entity\User $user */
             $user = $this->getUser();
+
+            $limiter = $this->commentPostingLimiter->create((string) $user->getId());
+            if (!$limiter->consume(1)->isAccepted()) {
+                $this->addFlash('error', 'You are posting comments too quickly. Please slow down.');
+                return $this->redirectToRoute('blog_show', ['slug' => $article->getSlug()], Response::HTTP_SEE_OTHER);
+            }
+
             $comment->setAuthor(trim($user->getFirstname() . ' ' . $user->getLastname()) ?: $user->getUserIdentifier());
+            if ($this->spamDetectionService->isSpam($article->getTitle(), (string) $comment->getContent())) {
+                $this->addFlash('error', 'That comment was blocked. Keep it on-topic and without spam.');
+                return $this->redirectToRoute('blog_show', ['slug' => $article->getSlug()], Response::HTTP_SEE_OTHER);
+            }
             $this->commentRepository->save($comment, true);
             $this->addFlash('success', 'blog.comment_success_flash');
 

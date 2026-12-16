@@ -7,19 +7,23 @@ namespace App\Controller;
 use App\Entity\User;
 use App\Form\RegistrationFormType;
 use App\Security\LoginFormAuthenticator;
-use App\Service\RecaptchaVerifier;
+use App\Service\TurnstileVerifier;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\Routing\Attribute\Route;
 
 class RegistrationController extends AbstractController
 {
     public function __construct(
-        private readonly RecaptchaVerifier $recaptcha,
+        private readonly TurnstileVerifier $turnstile,
+        #[Autowire(service: 'limiter.registration')]
+        private readonly RateLimiterFactory $registrationLimiter,
     ) {
     }
 
@@ -39,9 +43,16 @@ class RegistrationController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            // Verify reCAPTCHA
-            $captchaToken = $request->request->getString('g-recaptcha-response', '');
-            if (!$this->recaptcha->verify($captchaToken)) {
+            $limiter = $this->registrationLimiter->create($request->getClientIp());
+            if (!$limiter->consume(1)->isAccepted()) {
+                $this->addFlash('danger', 'Too many registration attempts from this address. Please try again later.');
+                return $this->render('registration/register.html.twig', [
+                    'registrationForm' => $form,
+                ]);
+            }
+
+            $captchaToken = $request->request->getString('cf-turnstile-response', '');
+            if (!$this->turnstile->verify($captchaToken)) {
                 $this->addFlash('danger', 'Please complete the CAPTCHA verification.');
                 return $this->render('registration/register.html.twig', [
                     'registrationForm' => $form,
@@ -51,11 +62,6 @@ class RegistrationController extends AbstractController
             $user->setPassword(
                 $userPasswordHasher->hashPassword($user, $form->get('plainPassword')->getData())
             );
-
-            // Check if face enrollment was successful
-            if ($request->request->get('face_enrolled') === '1') {
-                $user->setFaceEnrolled(true);
-            }
 
             $user->setCreatedBy($user);
             $entityManager->persist($user);

@@ -12,6 +12,7 @@ use App\Form\EvenementType;
 use App\Repository\Blog\Article\ArticleRepository;
 use App\Repository\Blog\Comment\CommentRepository;
 use App\Repository\EvenementRepository;
+use App\Repository\TicketRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
@@ -26,6 +27,7 @@ class NgoDashboardController extends AbstractController
         private readonly ArticleRepository $articleRepository,
         private readonly CommentRepository $commentRepository,
         private readonly EvenementRepository $evenementRepository,
+        private readonly TicketRepository $ticketRepository,
         private readonly string $projectDir
     ) {
     }
@@ -35,14 +37,18 @@ class NgoDashboardController extends AbstractController
     {
         $this->denyAccessUnlessGranted('ROLE_NGO');
 
-        $articlesCount = $this->articleRepository->count([]);
+        /** @var \App\Entity\User $user */
+        $user = $this->getUser();
+        $articlesCount = $this->articleRepository->count(['writer' => $user]);
         $commentsCount = $this->commentRepository->count([]);
         $eventsCount = $this->evenementRepository->count([]);
+        $achievementsCount = $this->ticketRepository->countCompletedBy($user);
 
         return $this->render('ngo/dashboard.html.twig', [
             'articles_count' => $articlesCount,
             'comments_count' => $commentsCount,
             'events_count' => $eventsCount,
+            'achievements_count' => $achievementsCount,
         ]);
     }
 

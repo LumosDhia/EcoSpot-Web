@@ -24,36 +24,10 @@
                         {{ form_widget(registrationForm.city) }}
                         {{ form_errors(registrationForm.city) }}
                         {{ form_row(registrationForm.plainPassword) }}
-                        {{ form_row(registrationForm.agreeTerms) }}
-
-                        {# Hidden field to track if face enrollment was successful #}
-                        <input type="hidden" name="face_enrolled" id="face_enrolled_hidden" value="0">
-
-                        {# ── Face Enrollment (optional) ──────────────────────────── #}
-                        <div class="card border-0 bg-light rounded-3 p-3 mb-3">
-                            <p class="fw-semibold mb-1">🤖 Face Recognition <span class="badge bg-secondary fw-normal">Optional</span></p>
-                            <p class="text-muted small mb-2">Enroll your face now to enable one-click face login later.</p>
-
-                            <div id="reg-cam-wrapper" class="position-relative rounded overflow-hidden bg-dark mb-2 d-none" style="height:180px;">
-                                <video id="reg-video" autoplay muted playsinline class="w-100 h-100" style="object-fit:cover;"></video>
-                                <canvas id="reg-snapshot" class="d-none" width="640" height="480"></canvas>
-                            </div>
-
-                            <div id="reg-face-status" class="alert d-none mb-2 py-2 small" role="alert"></div>
-
-                            <div class="d-flex gap-2 flex-wrap">
-                                <button type="button" id="reg-btn-start" class="btn btn-sm btn-outline-primary">📷 Start Camera</button>
-                                <button type="button" id="reg-btn-capture" class="btn btn-sm btn-success d-none">
-                                    <span id="reg-spinner" class="spinner-border spinner-border-sm d-none me-1"></span>
-                                    Capture &amp; Enroll
-                                </button>
-                                <button type="button" id="reg-btn-stop" class="btn btn-sm btn-outline-secondary d-none">✕ Stop</button>
-                                <button type="button" id="reg-btn-clear" class="btn btn-sm btn-outline-danger d-none">🗑 Remove Face</button>
-                            </div>
-                        </div>
+                        {{ form_row(registrationForm.agreeTerms, { label_html: true }) }}
 
                         <div class="mb-3">
-                            <div class="g-recaptcha" data-sitekey="{{ recaptcha_site_key }}"></div>
+                            <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}"></div>
                         </div>
                         <div class="d-grid gap-2 mt-3">
                             <button type="submit" class="btn btn-primary">{{ 'security.register'|trans }}</button>
@@ -69,7 +43,7 @@
 
 {% block javascripts %}
     {{ parent() }}
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const searchInput = document.getElementById('city_search_input');
@@ -136,113 +110,5 @@
                 }
             });
         });
-    </script>
-    <script>
-    (function () {
-        'use strict';
-
-        let stream = null;
-
-        const $ = id => document.getElementById(id);
-        const video      = $('reg-video');
-        const canvas     = $('reg-snapshot');
-        const camWrapper = $('reg-cam-wrapper');
-        const statusBox  = $('reg-face-status');
-        const btnStart   = $('reg-btn-start');
-        const btnCapture = $('reg-btn-capture');
-        const btnStop    = $('reg-btn-stop');
-        const btnClear   = $('reg-btn-clear');
-        const spinner    = $('reg-spinner');
-
-        function showStatus(msg, type = 'info') {
-            statusBox.className = `alert alert-${type} mb-2 py-2 small`;
-            statusBox.textContent = msg;
-            statusBox.classList.remove('d-none');
-        }
-
-        async function startCamera() {
-            if (!window.isSecureContext) {
-                showStatus("❌ Camera requires a secure context (HTTPS or localhost).", "danger");
-                return;
-            }
-
-            try {
-                stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
-                video.srcObject = stream;
-                camWrapper.classList.remove('d-none');
-                btnStart.classList.add('d-none');
-                btnCapture.classList.remove('d-none');
-                btnStop.classList.remove('d-none');
-            } catch (e) {
-                showStatus('Camera access denied or unavailable.', 'danger');
-            }
-        }
-
-        function stopCamera() {
-            if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
-            video.srcObject = null;
-            camWrapper.classList.add('d-none');
-            btnCapture.classList.add('d-none');
-            btnStop.classList.add('d-none');
-            btnStart.classList.remove('d-none');
-        }
-
-        btnStart.addEventListener('click', startCamera);
-        btnStop.addEventListener('click', stopCamera);
-
-        btnCapture.addEventListener('click', async () => {
-            const emailInput = document.getElementById('registration_form_email');
-            const email = emailInput ? emailInput.value.trim() : '';
-            
-            if (!email) {
-                showStatus('Please enter your email address first.', 'warning');
-                return;
-            }
-
-            btnCapture.disabled = true;
-            spinner.classList.remove('d-none');
-            showStatus('Enrolling face...', 'info');
-
-            // Capture snapshot
-            const context = canvas.getContext('2d');
-            context.drawImage(video, 0, 0, canvas.width, canvas.height);
-            const base64Image = canvas.toDataURL('image/jpeg', 0.8);
-
-            try {
-                const response = await fetch("{{ path('face_enroll_save') }}", {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ 
-                        image: base64Image,
-                        email: email // Send email so the service knows who to enroll
-                    }),
-                });
-
-                const data = await response.json();
-
-                if (data.status === 'success') {
-                    showStatus('✅ Face enrolled! It will be active once you register.', 'success');
-                    document.getElementById('face_enrolled_hidden').value = '1';
-                    stopCamera();
-                    btnClear.classList.remove('d-none');
-                } else {
-                    showStatus(data.message || 'Enrollment failed.', 'danger');
-                    btnCapture.disabled = false;
-                }
-            } catch (e) {
-                console.error(e);
-                showStatus('Error during enrollment. Please try again.', 'danger');
-                btnCapture.disabled = false;
-            } finally {
-                spinner.classList.add('d-none');
-            }
-        });
-
-        btnClear.addEventListener('click', () => {
-            btnClear.classList.add('d-none');
-            statusBox.classList.add('d-none');
-            showStatus('Face data removed from enrollment queue.', 'secondary');
-        });
-    })();
     </script>
 {% endblock %}

@@ -19,9 +19,6 @@
 /assets/vendor/
 ###< symfony/asset-mapper ###
 
-# Face Recognition Service
-/face_service/venv/
-/face_service/__pycache__/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
@@ -29,6 +26,16 @@ __pycache__/
 
 # Documentation
 /article.md
+
+# Docker
+/.env.docker
+
+# Local Claude Code project-context files (seed template)
+/CLAUDE.md
+/PLAN.md
+/STANDARDS.md
+/DECISIONS.md
+/.claude/
 
 ###> phpstan/phpstan ###
 phpstan.neon

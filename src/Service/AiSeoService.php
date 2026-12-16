@@ -10,24 +10,25 @@ use Psr\Log\LoggerInterface;
 
 class AiSeoService
 {
-    private const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
+    private const API_URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
 
     public function __construct(
         private HttpClientInterface $httpClient,
         private LoggerInterface $logger,
-        private string $openRouterApiKey
+        private string $nvidiaApiKey,
+        private string $nvidiaModel,
     ) {
     }
 
     /**
-     * Generates SEO elements for an article using OpenRouter (Free Models available).
+     * Generates SEO elements for an article using NVIDIA's hosted model API.
      * Returns an array with 'title', 'description', and 'keywords'.
      * @return array<string, mixed>
      */
     public function generateSeoElements(Article $article): array
     {
-        if (empty($this->openRouterApiKey) || str_contains($this->openRouterApiKey, 'your_')) {
-            $this->logger->warning('OpenRouter API key is not configured. Skipping AI SEO generation.');
+        if (empty($this->nvidiaApiKey) || str_contains($this->nvidiaApiKey, 'your_')) {
+            $this->logger->warning('NVIDIA API key is not configured. Skipping AI SEO generation.');
             return [];
         }
 
@@ -49,13 +50,11 @@ EOT;
         try {
             $response = $this->httpClient->request('POST', self::API_URL, [
                 'headers' => [
-                    'Authorization' => 'Bearer ' . $this->openRouterApiKey,
+                    'Authorization' => 'Bearer ' . $this->nvidiaApiKey,
                     'Content-Type' => 'application/json',
-                    'HTTP-Referer' => 'http://localhost:8000', // Required by OpenRouter
-                    'X-Title' => 'EcoSpot Project', // Optional identification
                 ],
                 'json' => [
-                    'model' => 'openrouter/auto', 
+                    'model' => $this->nvidiaModel,
                     'messages' => [
                         [
                             'role' => 'system',
@@ -71,7 +70,7 @@ EOT;
             ]);
 
             if ($response->getStatusCode() !== 200) {
-                $this->logger->error('OpenRouter API error: ' . $response->getStatusCode() . ' ' . $response->getContent(false));
+                $this->logger->error('NVIDIA API error: ' . $response->getStatusCode() . ' ' . $response->getContent(false));
                 return [];
             }
 
@@ -85,7 +84,7 @@ EOT;
             return json_decode($textResponse, true) ?? [];
 
         } catch (\Exception $e) {
-            $this->logger->error('Failed to generate SEO elements via OpenRouter: ' . $e->getMessage());
+            $this->logger->error('Failed to generate SEO elements via NVIDIA: ' . $e->getMessage());
             return [];
         }
     }
@@ -93,7 +92,7 @@ EOT;
     /** @return array<int, string> */
     public function generateTitleIdeas(Article $article): array
     {
-        if (empty($this->openRouterApiKey) || str_contains($this->openRouterApiKey, 'your_')) {
+        if (empty($this->nvidiaApiKey) || str_contains($this->nvidiaApiKey, 'your_')) {
             return [];
         }
 
@@ -112,13 +111,11 @@ EOT;
         try {
             $response = $this->httpClient->request('POST', self::API_URL, [
                 'headers' => [
-                    'Authorization' => 'Bearer ' . $this->openRouterApiKey,
+                    'Authorization' => 'Bearer ' . $this->nvidiaApiKey,
                     'Content-Type' => 'application/json',
-                    'HTTP-Referer' => 'http://localhost:8000',
-                    'X-Title' => 'EcoSpot Project',
                 ],
                 'json' => [
-                    'model' => 'openrouter/auto',
+                    'model' => $this->nvidiaModel,
                     'messages' => [
                         ['role' => 'system', 'content' => 'You are an SEO assistant. You must output ONLY valid JSON.'],
                         ['role' => 'user', 'content' => $prompt]

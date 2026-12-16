@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Enum\TicketStatus;
 use App\Repository\TicketRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -29,14 +30,27 @@ class DashboardController extends AbstractController
         }
 
         $myTicketsCount = 0;
+        $openCount = 0;
+        $doneCount = 0;
         /** @var \App\Entity\User|null $user */
         $user = $this->getUser();
         if ($user) {
-            $myTicketsCount = \count($this->ticketRepository->findByUser($user));
+            $tickets = $this->ticketRepository->findByUser($user);
+            $myTicketsCount = \count($tickets);
+            foreach ($tickets as $ticket) {
+                if ($ticket->getStatus() === TicketStatus::COMPLETED) {
+                    $doneCount++;
+                } elseif ($ticket->getStatus() !== TicketStatus::REFUSED) {
+                    $openCount++;
+                }
+            }
         }
 
         return $this->render('dashboard/index.html.twig', [
             'my_tickets_count' => $myTicketsCount,
+            'open_count' => $openCount,
+            'done_count' => $doneCount,
+            'community_count' => $this->ticketRepository->countByStatus(TicketStatus::PUBLISHED),
         ]);
     }
 }

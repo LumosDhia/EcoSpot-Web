@@ -34,6 +34,7 @@ class AdminDashboardController extends AbstractController
         $eventsCount = $this->evenementRepository->count([]);
         $usersCount = $this->userRepository->count([]);
         $sponsorsCount = $this->sponsorRepository->count();
+        $ticketsCount = $this->ticketRepository->count([]);
 
         return $this->render('admin/dashboard.html.twig', [
             'pending_tickets_count' => $pendingTicketsCount,
@@ -43,6 +44,7 @@ class AdminDashboardController extends AbstractController
             'events_count' => $eventsCount,
             'users_count' => $usersCount,
             'sponsors_count' => $sponsorsCount,
+            'tickets_count' => $ticketsCount,
         ]);
     }
 }

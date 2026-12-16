@@ -62,6 +62,7 @@ class PopulateDatabaseCommand extends Command
                 );
                 $user->setFirstname(ucfirst(explode('@', $data['email'])[0]));
                 $user->setLastname('User');
+                $user->setCreatedBy($user);
 
                 $this->entityManager->persist($user);
                 $io->text("Created user: {$data['email']}");
@@ -236,6 +237,7 @@ class PopulateDatabaseCommand extends Command
                 $ticket->setLongitude($data['lon']);
                 $ticket->setLocation('Local Area ' . rand(1, 10)); // Added missing location since entity requires it
                 $ticket->setIsSpam(false);
+                $ticket->setCreatedBy($data['user']);
 
                 $this->entityManager->persist($ticket);
                 $io->text("Created ticket: {$data['title']}");

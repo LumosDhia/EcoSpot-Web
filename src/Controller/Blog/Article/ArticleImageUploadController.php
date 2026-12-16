@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
- * Image upload for rich-text article content (CKEditor). Allowed for admin and NGO.
+ * Image upload for the Quill article editor. Allowed for admin and NGO.
  */
 #[Route('/blog/editor-upload', name: 'blog_editor_upload_', methods: ['POST'])]
 class ArticleImageUploadController extends AbstractController
@@ -26,7 +26,7 @@ class ArticleImageUploadController extends AbstractController
     public function image(Request $request): JsonResponse
     {
         if (!$this->isGranted('ROLE_ADMIN') && !$this->isGranted('ROLE_NGO')) {
-            $this->denyAccessUnlessGranted('ROLE_USER');
+            throw $this->createAccessDeniedException();
         }
         $file = $request->files->get('upload') ?? $request->files->get('file');
         if (!$file || !$file->isValid()) {

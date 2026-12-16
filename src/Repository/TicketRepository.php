@@ -231,4 +231,21 @@ class TicketRepository extends ServiceEntityRepository
     {
         return $this->count(['user' => $user, 'status' => $status]);
     }
+
+    public function countByStatus(TicketStatus $status): int
+    {
+        return $this->count(['status' => $status->value]);
+    }
+
+    public function countCompletedBy(User $user): int
+    {
+        return (int) $this->createQueryBuilder('t')
+            ->select('COUNT(t.id)')
+            ->where('t.completedBy = :ngo')
+            ->andWhere('t.status = :status')
+            ->setParameter('ngo', $user)
+            ->setParameter('status', TicketStatus::COMPLETED->value)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
 }

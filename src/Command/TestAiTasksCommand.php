@@ -38,17 +38,21 @@ class TestAiTasksCommand extends Command
         $title = $input->getArgument('title');
         $description = $input->getArgument('description');
 
-        $io->title('Testing AI Task Generation with openrouter/auto');
+        $io->title('Testing AI Task Generation with openai/gpt-oss-20b (NVIDIA)');
         $io->info('Title: ' . $title);
         $io->info('Description: ' . $description);
 
-        $tasks = $this->aiService->generateTasks($title, $description);
+        $result = $this->aiService->generateTasks($title, $description);
+        $tasks = $result['tasks'] ?? [];
 
         if (empty($tasks)) {
             $io->error('No tasks generated. Check the logs.');
         } else {
-            $io->success(sprintf('%d tasks generated:', count($tasks)));
-            $io->listing($tasks);
+            $io->success(sprintf('%d tasks generated (priority: %s):', count($tasks), $result['priority'] ?? 'unknown'));
+            $io->listing(array_map(
+                static fn (array $task): string => sprintf('[%s] %s', $task['difficulty'] ?? '?', $task['description'] ?? ''),
+                $tasks
+            ));
         }
 
         return Command::SUCCESS;

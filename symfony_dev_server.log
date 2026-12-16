@@ -1,0 +1,199 @@
+[Tue Sep  1 11:26:22 2026] PHP 8.4.24 Development Server (http://127.0.0.1:8000) started
+[Tue Sep  1 11:26:25 2026] 127.0.0.1:47252 Accepted
+[Tue Sep  1 11:26:26 2026] 127.0.0.1:47252 [200]: HEAD /
+[Tue Sep  1 11:26:26 2026] 127.0.0.1:47252 Closing
+[Tue Sep  1 11:26:33 2026] 127.0.0.1:56170 Accepted
+[Tue Sep  1 11:26:33 2026] 127.0.0.1:56170 [200]: HEAD /
+[Tue Sep  1 11:26:33 2026] 127.0.0.1:56170 Closing
+[Tue Sep  1 11:29:34 2026] 127.0.0.1:44920 Accepted
+[Tue Sep  1 11:29:34 2026] 127.0.0.1:44920 [200]: GET /login
+[Tue Sep  1 11:29:34 2026] 127.0.0.1:44920 Closing
+[Tue Sep  1 11:29:45 2026] 127.0.0.1:51578 Accepted
+[Tue Sep  1 11:29:45 2026] 127.0.0.1:51578 [302]: POST /login
+[Tue Sep  1 11:29:45 2026] 127.0.0.1:51578 Closing
+[Tue Sep  1 11:29:51 2026] 127.0.0.1:51582 Accepted
+[Tue Sep  1 11:29:51 2026] 127.0.0.1:51582 [200]: GET /
+[Tue Sep  1 11:29:51 2026] 127.0.0.1:51582 Closing
+[Tue Sep  1 11:29:51 2026] 127.0.0.1:51592 Accepted
+[Tue Sep  1 11:29:51 2026] 127.0.0.1:51592 [302]: GET /dashboard
+[Tue Sep  1 11:29:51 2026] 127.0.0.1:51592 Closing
+[Tue Sep  1 11:29:51 2026] 127.0.0.1:51606 Accepted
+[Tue Sep  1 11:29:51 2026] 127.0.0.1:51606 [200]: GET /admin
+[Tue Sep  1 11:29:51 2026] 127.0.0.1:51606 Closing
+[Tue Sep  1 11:29:51 2026] 127.0.0.1:51616 Accepted
+[Tue Sep  1 11:29:51 2026] 127.0.0.1:51616 [200]: GET /ngo
+[Tue Sep  1 11:29:51 2026] 127.0.0.1:51616 Closing
+[Tue Sep  1 11:29:58 2026] 127.0.0.1:35964 Accepted
+[Tue Sep  1 11:29:58 2026] 127.0.0.1:35964 [302]: GET /dashboard
+[Tue Sep  1 11:29:58 2026] 127.0.0.1:35964 Closing
+[Tue Sep  1 11:30:10 2026] 127.0.0.1:37080 Accepted
+[Tue Sep  1 11:30:10 2026] 127.0.0.1:37080 [200]: GET /login
+[Tue Sep  1 11:30:10 2026] 127.0.0.1:37080 Closing
+[Tue Sep  1 11:30:10 2026] 127.0.0.1:37084 Accepted
+[Tue Sep  1 11:30:10 2026] 127.0.0.1:37084 [302]: POST /login
+[Tue Sep  1 11:30:10 2026] 127.0.0.1:37084 Closing
+[Tue Sep  1 11:30:10 2026] 127.0.0.1:37086 Accepted
+[Tue Sep  1 11:30:10 2026] 127.0.0.1:37086 [200]: GET /login
+[Tue Sep  1 11:30:10 2026] 127.0.0.1:37086 Closing
+[Tue Sep  1 11:30:10 2026] 127.0.0.1:37096 Accepted
+[Tue Sep  1 11:30:11 2026] 127.0.0.1:37096 [302]: POST /login
+[Tue Sep  1 11:30:11 2026] 127.0.0.1:37096 Closing
+[Tue Sep  1 11:30:11 2026] 127.0.0.1:37100 Accepted
+[Tue Sep  1 11:30:11 2026] 127.0.0.1:37100 [200]: GET /dashboard
+[Tue Sep  1 11:30:11 2026] 127.0.0.1:37100 Closing
+[Tue Sep  1 11:30:11 2026] 127.0.0.1:37114 Accepted
+[Tue Sep  1 11:30:11 2026] 127.0.0.1:37114 [403]: GET /admin
+[Tue Sep  1 11:30:11 2026] 127.0.0.1:37114 Closing
+[Tue Sep  1 11:30:11 2026] 127.0.0.1:37128 Accepted
+[Tue Sep  1 11:30:12 2026] 127.0.0.1:37128 [403]: GET /ngo
+[Tue Sep  1 11:30:12 2026] 127.0.0.1:37128 Closing
+[Tue Sep  1 11:30:12 2026] 127.0.0.1:37138 Accepted
+[Tue Sep  1 11:30:12 2026] 127.0.0.1:37138 [302]: GET /dashboard
+[Tue Sep  1 11:30:12 2026] 127.0.0.1:37138 Closing
+[Tue Sep  1 11:30:12 2026] 127.0.0.1:37148 Accepted
+[Tue Sep  1 11:30:12 2026] 127.0.0.1:37148 [403]: GET /admin
+[Tue Sep  1 11:30:12 2026] 127.0.0.1:37148 Closing
+[Tue Sep  1 11:30:12 2026] 127.0.0.1:44436 Accepted
+[Tue Sep  1 11:30:12 2026] 127.0.0.1:44436 [200]: GET /ngo
+[Tue Sep  1 11:30:12 2026] 127.0.0.1:44436 Closing
+[Tue Sep  1 15:23:32 2026] 127.0.0.1:60782 Accepted
+[Tue Sep  1 15:23:32 2026] 127.0.0.1:60782 [200]: GET /login
+[Tue Sep  1 15:23:32 2026] 127.0.0.1:60782 Closing
+[Tue Sep  1 15:23:32 2026] 127.0.0.1:44962 Accepted
+[Tue Sep  1 15:23:33 2026] 127.0.0.1:44962 [302]: POST /login
+[Tue Sep  1 15:23:33 2026] 127.0.0.1:44962 Closing
+[Tue Sep  1 15:23:33 2026] 127.0.0.1:44972 Accepted
+[Tue Sep  1 15:23:33 2026] 127.0.0.1:44972 [200]: GET /admin
+[Tue Sep  1 15:23:33 2026] 127.0.0.1:44972 Closing
+[Tue Sep  1 15:33:37 2026] 127.0.0.1:49736 Accepted
+[Tue Sep  1 15:33:37 2026] 127.0.0.1:49736 [200]: GET /login
+[Tue Sep  1 15:33:37 2026] 127.0.0.1:49736 Closing
+[Tue Sep  1 15:33:37 2026] 127.0.0.1:49748 Accepted
+[Tue Sep  1 15:33:38 2026] 127.0.0.1:49748 [302]: POST /login
+[Tue Sep  1 15:33:38 2026] 127.0.0.1:49748 Closing
+[Tue Sep  1 15:33:38 2026] 127.0.0.1:49752 Accepted
+[Tue Sep  1 15:33:38 2026] 127.0.0.1:49752 [200]: GET /login
+[Tue Sep  1 15:33:38 2026] 127.0.0.1:49752 Closing
+[Tue Sep  1 15:33:38 2026] 127.0.0.1:49768 Accepted
+[Tue Sep  1 15:33:38 2026] 127.0.0.1:49768 [302]: POST /login
+[Tue Sep  1 15:33:38 2026] 127.0.0.1:49768 Closing
+[Tue Sep  1 15:33:38 2026] 127.0.0.1:49774 Accepted
+[Tue Sep  1 15:33:38 2026] 127.0.0.1:49774 [200]: GET /login
+[Tue Sep  1 15:33:38 2026] 127.0.0.1:49774 Closing
+[Tue Sep  1 15:33:39 2026] 127.0.0.1:49782 Accepted
+[Tue Sep  1 15:33:39 2026] 127.0.0.1:49782 [302]: POST /login
+[Tue Sep  1 15:33:39 2026] 127.0.0.1:49782 Closing
+[Tue Sep  1 15:33:39 2026] 127.0.0.1:49798 Accepted
+[Tue Sep  1 15:33:39 2026] 127.0.0.1:49798 [200]: GET /login
+[Tue Sep  1 15:33:39 2026] 127.0.0.1:49798 Closing
+[Tue Sep  1 15:33:39 2026] 127.0.0.1:49812 Accepted
+[Tue Sep  1 15:33:40 2026] 127.0.0.1:49812 [302]: POST /login
+[Tue Sep  1 15:33:40 2026] 127.0.0.1:49812 Closing
+[Tue Sep  1 15:33:40 2026] 127.0.0.1:49816 Accepted
+[Tue Sep  1 15:33:40 2026] 127.0.0.1:49816 [200]: GET /login
+[Tue Sep  1 15:33:40 2026] 127.0.0.1:49816 Closing
+[Tue Sep  1 15:33:40 2026] 127.0.0.1:49828 Accepted
+[Tue Sep  1 15:33:40 2026] 127.0.0.1:49828 [302]: POST /login
+[Tue Sep  1 15:33:40 2026] 127.0.0.1:49828 Closing
+[Tue Sep  1 15:33:40 2026] 127.0.0.1:49838 Accepted
+[Tue Sep  1 15:33:40 2026] 127.0.0.1:49838 [200]: GET /login
+[Tue Sep  1 15:33:40 2026] 127.0.0.1:49838 Closing
+[Tue Sep  1 15:33:40 2026] 127.0.0.1:49850 Accepted
+[Tue Sep  1 15:33:40 2026] 127.0.0.1:49850 [302]: POST /login
+[Tue Sep  1 15:33:40 2026] 127.0.0.1:49850 Closing
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58282 Accepted
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58282 [200]: GET /login
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58282 Closing
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58290 Accepted
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58290 [302]: POST /login
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58290 Closing
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58302 Accepted
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58302 [200]: GET /login
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58302 Closing
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58308 Accepted
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58308 [200]: GET /login
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58308 Closing
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58312 Accepted
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58312 [302]: POST /login
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58312 Closing
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58324 Accepted
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58324 [200]: GET /login
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58324 Closing
+[Tue Sep  1 15:33:49 2026] 127.0.0.1:58334 Accepted
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58334 [200]: GET /login
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58334 Closing
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58350 Accepted
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58350 [302]: POST /login
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58350 Closing
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58356 Accepted
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58356 [200]: GET /login
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58356 Closing
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58364 Accepted
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58364 [200]: GET /login
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58364 Closing
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58374 Accepted
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58374 [302]: POST /login
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58374 Closing
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58380 Accepted
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58380 [200]: GET /login
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58380 Closing
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58390 Accepted
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58390 [200]: GET /login
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58390 Closing
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58400 Accepted
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58400 [302]: POST /login
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58400 Closing
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58406 Accepted
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58406 [200]: GET /login
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58406 Closing
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58422 Accepted
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58422 [200]: GET /login
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58422 Closing
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58428 Accepted
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58428 [302]: POST /login
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58428 Closing
+[Tue Sep  1 15:33:50 2026] 127.0.0.1:58440 Accepted
+[Tue Sep  1 15:33:51 2026] 127.0.0.1:58440 [200]: GET /login
+[Tue Sep  1 15:33:51 2026] 127.0.0.1:58440 Closing
+[Tue Sep  1 15:33:51 2026] 127.0.0.1:58448 Accepted
+[Tue Sep  1 15:33:51 2026] 127.0.0.1:58448 [200]: GET /login
+[Tue Sep  1 15:33:51 2026] 127.0.0.1:58448 Closing
+[Tue Sep  1 15:33:51 2026] 127.0.0.1:58462 Accepted
+[Tue Sep  1 15:33:51 2026] 127.0.0.1:58462 [302]: POST /login
+[Tue Sep  1 15:33:51 2026] 127.0.0.1:58462 Closing
+[Tue Sep  1 15:33:51 2026] 127.0.0.1:58472 Accepted
+[Tue Sep  1 15:33:51 2026] 127.0.0.1:58472 [200]: GET /login
+[Tue Sep  1 15:33:51 2026] 127.0.0.1:58472 Closing
+[Tue Sep  1 16:04:18 2026] 127.0.0.1:57250 Accepted
+[Tue Sep  1 16:04:18 2026] 127.0.0.1:57250 [200]: GET /login
+[Tue Sep  1 16:04:18 2026] 127.0.0.1:57250 Closing
+[Tue Sep  1 16:04:18 2026] 127.0.0.1:57260 Accepted
+[Tue Sep  1 16:04:19 2026] 127.0.0.1:57260 [302]: POST /login
+[Tue Sep  1 16:04:19 2026] 127.0.0.1:57260 Closing
+[Tue Sep  1 16:04:25 2026] 127.0.0.1:56354 Accepted
+[Tue Sep  1 16:04:30 2026] 127.0.0.1:56354 [200]: GET /blog
+[Tue Sep  1 16:04:30 2026] 127.0.0.1:56354 Closing
+[Tue Sep  1 16:04:37 2026] 127.0.0.1:55406 Accepted
+[Tue Sep  1 16:04:37 2026] 127.0.0.1:55406 [200]: GET /blog/how-to-reduce-your-carbon-footprint
+[Tue Sep  1 16:04:37 2026] 127.0.0.1:55406 Closing
+[Tue Sep  1 16:04:46 2026] 127.0.0.1:38914 Accepted
+[Tue Sep  1 16:04:46 2026] 127.0.0.1:38914 [303]: POST /blog/how-to-reduce-your-carbon-footprint
+[Tue Sep  1 16:04:46 2026] 127.0.0.1:38914 Closing
+[Tue Sep  1 23:03:24 2026] 127.0.0.1:58904 Accepted
+[Tue Sep  1 23:03:24 2026] 127.0.0.1:58904 [200]: GET /login
+[Tue Sep  1 23:03:24 2026] 127.0.0.1:58904 Closing
+[Tue Sep  1 23:03:24 2026] 127.0.0.1:58906 Accepted
+[Tue Sep  1 23:03:25 2026] 127.0.0.1:58906 [302]: POST /login
+[Tue Sep  1 23:03:25 2026] 127.0.0.1:58906 Closing
+[Tue Sep  1 23:03:25 2026] 127.0.0.1:58910 Accepted
+[Tue Sep  1 23:03:25 2026] 127.0.0.1:58910 [200]: GET /dashboard/tickets/new
+[Tue Sep  1 23:03:25 2026] 127.0.0.1:58910 Closing
+[Tue Sep  1 23:03:39 2026] 127.0.0.1:44840 Accepted
+[Tue Sep  1 23:03:41 2026] 127.0.0.1:44840 [302]: POST /dashboard/tickets/new
+[Tue Sep  1 23:03:41 2026] 127.0.0.1:44840 Closing
+[Tue Sep  1 23:04:12 2026] 127.0.0.1:39642 Accepted
+[Tue Sep  1 23:04:13 2026] 127.0.0.1:39642 [200]: GET /dashboard/tickets/new
+[Tue Sep  1 23:04:13 2026] 127.0.0.1:39642 Closing
+[Tue Sep  1 23:04:13 2026] 127.0.0.1:39658 Accepted
+[Tue Sep  1 23:04:17 2026] 127.0.0.1:39658 [302]: POST /dashboard/tickets/new
+[Tue Sep  1 23:04:17 2026] 127.0.0.1:39658 Closing

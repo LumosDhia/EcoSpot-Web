@@ -11,8 +11,10 @@ use App\Repository\TicketRepository;
 use App\Service\OpenMeteoWeatherService;
 use App\Service\SpamDetectionService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
@@ -24,7 +26,9 @@ class TicketController extends AbstractController
         private readonly TicketRepository $ticketRepository,
         private readonly OpenMeteoWeatherService $weatherService,
         private readonly SpamDetectionService $spamDetectionService,
-        private readonly \App\Service\NotificationService $notificationService
+        private readonly \App\Service\NotificationService $notificationService,
+        #[Autowire(service: 'limiter.ticket_creation')]
+        private readonly RateLimiterFactory $ticketCreationLimiter,
     ) {
     }
 
@@ -63,12 +67,15 @@ class TicketController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            if ($ticket->getLatitude() === null || $ticket->getLongitude() === null) {
+            $limiter = $this->ticketCreationLimiter->create((string) $user->getId());
+            if (!$limiter->consume(1)->isAccepted()) {
+                $form->addError(new \Symfony\Component\Form\FormError('You have created too many tickets recently. Please try again later.'));
+            } elseif ($ticket->getLatitude() === null || $ticket->getLongitude() === null) {
                 $form->addError(new \Symfony\Component\Form\FormError('Please search and select a location from the list. Only chosen places can be used so we can show weather for the ticket.'));
             } else {
                 $this->handleTicketImage($form, $ticket);
                 $ticket->setUser($user);
-                
+
                 // AI Spam Check
                 $isSpam = $this->spamDetectionService->isSpam($ticket->getTitle(), $ticket->getDescription());
                 $ticket->setIsSpam($isSpam);

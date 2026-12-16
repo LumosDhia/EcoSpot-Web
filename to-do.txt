@@ -1,0 +1,33 @@
+# To-do — done 2026-10-16, with the calls that were refused
+
+## Done in code
+1. Open redirect on `/change-language/{locale}` — only same host. Checked: evil Referer → `/`, `/blog` Referer → `/blog`.
+2. Mail verification — nothing to remove. Password reset email stays. That is not a verification wall.
+3. reCAPTCHA → Cloudflare Turnstile on register. reCAPTCHA class deleted.
+4. Guardian service deleted. Google Maps key removed. Leaflet + Nominatim stay.
+5. Geocode + reverse limited to 30 requests / minute / IP.
+6. Uploads cannot run PHP (`.htaccess` plus the Apache vhost).
+7. Local spam gate (links, script tags, repeated junk, obvious scam phrases) runs before the NVIDIA check. Comments use the same gate as tickets.
+8. Demo scheduler interval is 30 minutes (`sleep 1800`).
+9. AI model name matches lumosdhia.com: `nvidia/llama-3.1-nemotron-70b-instruct` (override with `NVIDIA_MODEL_NAME`).
+10. Pages: `/about`, `/privacy`, `/terms`, `/cookies` in EN / FR / AR. Footer links. Register checkbox links to `/terms`.
+11. Cookie notice (localStorage only).
+12. "Nearby" translated.
+13. `robots.txt`, favicon, canonical + Open Graph tags.
+14. jQuery, Bootstrap JS, Leaflet, SweetAlert2, and the page fonts are local. Read-aloud uses the browser speech engine. ResponsiveVoice removed.
+15. `/_test-results` is admin-only and reuses results for 5 minutes (`?refresh=1` to run again).
+16. GitHub Actions workflow runs phpunit on MySQL 8.
+17. `docker compose config` validates. Caddy is an optional `tls` profile. Worker service was already there. Host script: `scripts/messenger-consume.sh`.
+18. Showcase articles rewritten (no "dummy article" body). Snapshot: `var/backups/showcase.sql` (gitignored with the rest of `var/`).
+19. Committed `.env` no longer holds the live mailer, Unsplash, or Turnstile values. They were copied into gitignored `.env.local`. `APP_SECRET` was rotated there too. TinyMCE was removed after that; the article editor is local Quill. 69 phpunit tests passed before the editor swap.
+
+## Refused on purpose
+- Face recognition. It was already removed from the database. A charity site should not store faces or keep a GPU service warm. No auth wrapper, no idle shutdown, no IP ban — there is no service to wrap.
+- Full admin visual rewrite. The public shell (type, buttons on the new pages, footer, nav) matches the existing Environs theme. The back office is still a second layout. Pretending that was "redesigned" would be the half-finished work this list warned about.
+- Font Awesome is still the one CDN. Self-hosting the whole icon kit is a large binary for little gain. The cookie note says so.
+- Did not `docker compose up`. Port 8080 on this machine is already the WordPress site. Config validates. A real boot still needs a free port and `.env.docker`.
+
+## Still yours (cannot be done from this repo)
+- Rotate the provider secrets that remain in git history: Gmail app password, the old TinyMCE key (no longer used), Unsplash, Turnstile, NVIDIA, and any old OpenRouter key that used to sit in `OPENAI_API_KEY`. Moving them out of `.env` does not erase history.
+- NVIDIA chat was returning HTTP 500 on completions while `/v1/models` worked. If that is still true, the key or the model access on the NVIDIA account has to be fixed in their console. The app now asks for the lumosdhia model.
+- Point the about-page story at the real lumosdhia.com article URL if you want a specific post, not only the GitHub link.

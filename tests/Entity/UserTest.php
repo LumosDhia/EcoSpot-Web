@@ -18,7 +18,6 @@ class UserTest extends TestCase
         $this->assertCount(0, $user->getTickets());
         $this->assertCount(0, $user->getArticles());
         $this->assertCount(0, $user->getNotifications());
-        $this->assertFalse($user->isFaceEnrolled());
     }
 
     public function testSetGetEmail(): void

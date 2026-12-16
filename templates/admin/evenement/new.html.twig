@@ -5,7 +5,7 @@
 
 {% block stylesheets %}
     {{ parent() }}
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="/environs/lib/leaflet/leaflet.css" crossorigin="">
     <style>
         #event-map { height: 380px; width: 100%; border-radius: 8px; margin-top: 8px; border: 1px solid #dee2e6; }
     </style>
@@ -94,7 +94,7 @@
 
 {% block javascripts %}
     {{ parent() }}
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="/environs/lib/leaflet/leaflet.js" crossorigin=""></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var latInput = document.getElementById('evenement_latitude');

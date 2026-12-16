@@ -9,12 +9,13 @@ use Psr\Log\LoggerInterface;
 
 class AiTicketTaskService
 {
-    private const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
+    private const API_URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
 
     public function __construct(
         private HttpClientInterface $httpClient,
         private LoggerInterface $logger,
-        private string $openRouterApiKey
+        private string $nvidiaApiKey,
+        private string $nvidiaModel,
     ) {
     }
 
@@ -25,8 +26,8 @@ class AiTicketTaskService
      */
     public function generateTasks(string $title, string $description): array
     {
-        if (empty($this->openRouterApiKey) || str_contains($this->openRouterApiKey, 'your_')) {
-            $this->logger->warning('OpenRouter API key is not configured.');
+        if (empty($this->nvidiaApiKey) || str_contains($this->nvidiaApiKey, 'your_')) {
+            $this->logger->warning('NVIDIA API key is not configured.');
             return [];
         }
 
@@ -56,13 +57,11 @@ EOT;
         try {
             $response = $this->httpClient->request('POST', self::API_URL, [
                 'headers' => [
-                    'Authorization' => 'Bearer ' . $this->openRouterApiKey,
+                    'Authorization' => 'Bearer ' . $this->nvidiaApiKey,
                     'Content-Type' => 'application/json',
-                    'HTTP-Referer' => 'http://localhost:8000',
-                    'X-Title' => 'EcoSpot Project',
                 ],
                 'json' => [
-                    'model' => 'openrouter/auto', 
+                    'model' => $this->nvidiaModel,
                     'messages' => [
                         [
                             'role' => 'system',
@@ -79,14 +78,14 @@ EOT;
 
             if ($response->getStatusCode() !== 200) {
                 $errorBody = $response->getContent(false);
-                $this->logger->error('OpenRouter API error: ' . $response->getStatusCode() . ' - ' . $errorBody);
+                $this->logger->error('NVIDIA API error: ' . $response->getStatusCode() . ' - ' . $errorBody);
                 return [];
             }
 
             $data = $response->toArray();
             $textResponse = $data['choices'][0]['message']['content'] ?? '{}';
             
-            $this->logger->info('OpenRouter Raw Response: ' . $textResponse);
+            $this->logger->info('NVIDIA Raw Response: ' . $textResponse);
 
             $decoded = json_decode($textResponse, true);
             

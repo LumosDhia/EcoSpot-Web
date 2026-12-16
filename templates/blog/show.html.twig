@@ -236,7 +236,7 @@
             });
         });
         
-        // --- AI Voice (ResponsiveVoice) Logic ---
+        // Read-aloud uses the browser speech API. No third-party voice vendor.
         const btnPlay = document.getElementById('ai-play');
         const btnPause = document.getElementById('ai-pause');
         const btnStop = document.getElementById('ai-stop');
@@ -245,9 +245,7 @@
         const speakableContent = document.getElementById('speakable-content');
 
         const locale = document.documentElement.lang || 'en';
-        let voice = "UK English Female";
-        if (locale === 'fr') voice = "French Female";
-        if (locale === 'ar') voice = "Arabic Female";
+        const speechLang = locale === 'fr' ? 'fr-FR' : (locale === 'ar' ? 'ar' : 'en-GB');
 
         // Keyboard Shortcuts (Alt + P = Play, Alt + S = Stop)
         window.addEventListener('keydown', function(e) {
@@ -281,33 +279,35 @@
             const text = speakableContent.innerText;
             
             if (isPaused) {
-                responsiveVoice.resume();
+                window.speechSynthesis.resume();
                 isPaused = false;
                 statusText.innerText = transReading;
                 aiPanel.classList.add('ai-reading');
-            } else {
-                responsiveVoice.speak(text, voice, {
-                    onstart: function() {
-                        statusText.innerText = transReading;
-                        aiPanel.classList.add('ai-reading');
-                        btnPlay.disabled = true;
-                        btnPause.disabled = false;
-                    },
-                    onend: function() {
-                        statusText.innerText = transFinished;
-                        aiPanel.classList.remove('ai-reading');
-                        btnPlay.disabled = false;
-                        btnPause.disabled = true;
-                        isPaused = false;
-                    }
-                });
+            } else if (window.speechSynthesis) {
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = speechLang;
+                utter.onstart = function() {
+                    statusText.innerText = transReading;
+                    aiPanel.classList.add('ai-reading');
+                    btnPlay.disabled = true;
+                    btnPause.disabled = false;
+                };
+                utter.onend = function() {
+                    statusText.innerText = transFinished;
+                    aiPanel.classList.remove('ai-reading');
+                    btnPlay.disabled = false;
+                    btnPause.disabled = true;
+                    isPaused = false;
+                };
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utter);
             }
             btnPlay.disabled = true;
             btnPause.disabled = false;
         });
 
         btnPause.addEventListener('click', function() {
-            responsiveVoice.pause();
+            window.speechSynthesis.pause();
             isPaused = true;
             statusText.innerText = transPaused;
             btnPlay.disabled = false;
@@ -315,7 +315,7 @@
         });
 
         btnStop.addEventListener('click', function() {
-            responsiveVoice.cancel();
+            window.speechSynthesis.cancel();
             isPaused = false;
             statusText.innerText = transReady;
             aiPanel.classList.remove('ai-reading');
